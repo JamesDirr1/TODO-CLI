@@ -1,12 +1,13 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <ItemGroup>
-        <ProjectReference Include="..\Todo.Application\Todo.Application.csproj"/>
-        <ProjectReference Include="..\Todo.Infrastructure\Todo.Infrastructure.csproj"/>
+        <ProjectReference Include="..\Todo.Application\Todo.Application.csproj" />
+        <ProjectReference Include="..\Todo.Infrastructure\Todo.Infrastructure.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="System.CommandLine" Version="2.0.12"/>
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.12" />
+        <PackageReference Include="System.CommandLine" Version="2.0.12" />
     </ItemGroup>
 
     <PropertyGroup>

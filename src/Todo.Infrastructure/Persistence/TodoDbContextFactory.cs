@@ -8,7 +8,7 @@ public class TodoDbContextFactory : IDesignTimeDbContextFactory<TodoDbContext>
     public TodoDbContext CreateDbContext(string[] args)
     {
         var optionsBuilder = new DbContextOptionsBuilder<TodoDbContext>();
-        optionsBuilder.UseSqlite("Data Source=todo.db");
+        optionsBuilder.UseSqlite("Data Source=C:\\Users\\james\\dev\\TODO-CLI\\src\\Todo.Infrastructure\\todo.db");
 
         return new TodoDbContext(optionsBuilder.Options);
     }
