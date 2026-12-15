@@ -4,7 +4,7 @@ public class TodoTask
 {
     public const int MaxTitleLength = 200;
 
-    public TodoTask(string title)
+    public TodoTask(string? title)
     {
         if (string.IsNullOrWhiteSpace(title))
         {
