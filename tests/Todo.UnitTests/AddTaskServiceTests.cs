@@ -1,5 +1,6 @@
 ﻿using Todo.Application.Tasks;
 using Todo.Core;
+using Todo.Core.Exceptions;
 using Todo.UnitTests.Fakes;
 
 namespace Todo.UnitTests;
@@ -26,14 +27,14 @@ public class AddTaskServiceTests
     [InlineData(null)]
     [InlineData("")]
     [InlineData("   ")]
-    public void AddTask_WithInvalidTitle_ShouldThrowArgumentException(string? title)
+    public void AddTask_WithInvalidTitle_ShouldThrowDomainValidationException(string? title)
     {
         // Arrange
         var repository = new FakeTodoTaskRepository();
         var service = new AddTaskService(repository);
 
         // Act
-        Assert.Throws<ArgumentException>(() => service.AddTask(title!));
+        Assert.Throws<DomainValidationException>(() => service.AddTask(title!));
 
         // Assert
         Assert.Empty(repository.Tasks);

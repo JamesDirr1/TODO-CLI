@@ -1,13 +1,13 @@
 ﻿using System.CommandLine;
 using Microsoft.Extensions.DependencyInjection;
 using Todo.Application.Tasks;
-using Todo.Infrastructure.Persistence;
+using Todo.Cli.Execution;
 
 namespace Todo.Cli.Commands;
 
 public static class AddCommand
 {
-    public static Command Create(IServiceProvider serviceProvider)
+    public static Command Create(CommandExecutor executor)
     {
         var addCommand = new Command("add", "Add a new task");
 
@@ -18,27 +18,14 @@ public static class AddCommand
 
         addCommand.SetAction(parseResult =>
         {
-            using var scope = serviceProvider.CreateScope();
-            var service = scope.ServiceProvider.GetRequiredService<AddTaskService>();
-
-            var initializer = scope.ServiceProvider
-                .GetRequiredService<DatabaseInitializer>();
-
-            initializer.Initialize();
-
             var newTitle = parseResult.GetValue(title);
 
-            try
+            return executor.Execute(provider =>
             {
-                service.AddTask(newTitle);
+                provider.GetRequiredService<AddTaskService>().AddTask(newTitle);
                 Console.WriteLine($"Task {newTitle} was added successfully.");
-            }
-            catch (ArgumentException argumentException)
-            {
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.Error.WriteLine($"Failed to add task '{newTitle}'. {argumentException.Message}");
-                Console.ResetColor();
-            }
+                return ExitCodes.Success;
+            });
         });
 
         return addCommand;

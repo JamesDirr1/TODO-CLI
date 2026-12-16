@@ -1,4 +1,5 @@
 using Todo.Core;
+using Todo.Core.Exceptions;
 
 namespace Todo.UnitTests;
 
@@ -23,10 +24,10 @@ public class TodoTaskTests
     [InlineData(null)]
     [InlineData("")]
     [InlineData("   ")]
-    public void NewTodoTask_WithInvalidTitle_ShouldThrowArgumentException(string? title)
+    public void NewTodoTask_WithInvalidTitle_ShouldThrowDomainValidationException(string? title)
     {
         // Act & Assert 
-        Assert.Throws<ArgumentException>(() => new TodoTask(title!));
+        Assert.Throws<DomainValidationException>(() => new TodoTask(title!));
     }
 
     [Fact]
@@ -43,13 +44,13 @@ public class TodoTaskTests
     }
 
     [Fact]
-    public void NewTodoTask_WithTitleLongerThan200Chars_ShouldThrowArgumentException()
+    public void NewTodoTask_WithTitleLongerThan200Chars_ShouldThrowDomainValidationException()
     {
         //Arrange
         var title = new string('a', 201);
 
         //Act & Assert
-        Assert.Throws<ArgumentException>(() => new TodoTask(title));
+        Assert.Throws<DomainValidationException>(() => new TodoTask(title));
     }
 
     [Fact]

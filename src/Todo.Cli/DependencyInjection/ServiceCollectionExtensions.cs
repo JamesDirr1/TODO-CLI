@@ -2,6 +2,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Todo.Application.Abstractions;
 using Todo.Application.Tasks;
+using Todo.Cli.Execution;
 using Todo.Infrastructure.Persistence;
 using Todo.Infrastructure.Repositories;
 
@@ -22,6 +23,8 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ITodoTaskRepository, SqliteTodoTaskRepository>();
         services.AddScoped<AddTaskService>();
         services.AddScoped<DatabaseInitializer>();
+
+        services.AddSingleton<CommandExecutor>();
 
         return services;
     }

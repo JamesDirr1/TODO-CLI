@@ -1,3 +1,5 @@
+using Todo.Core.Exceptions;
+
 namespace Todo.Core;
 
 public class TodoTask
@@ -8,15 +10,14 @@ public class TodoTask
     {
         if (string.IsNullOrWhiteSpace(title))
         {
-            throw new ArgumentException(
-                "Title cannot be empty or whitespace.",
-                nameof(title));
+            throw new DomainValidationException(
+                "Title cannot be empty or whitespace.");
         }
 
         if (title.Length > MaxTitleLength)
         {
-            throw new ArgumentException(
-                $"Title cannot be longer than {MaxTitleLength} characters.", nameof(title));
+            throw new DomainValidationException(
+                $"Title cannot be longer than {MaxTitleLength} characters.");
         }
 
         Title = title;
